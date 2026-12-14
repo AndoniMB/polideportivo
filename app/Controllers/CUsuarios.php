@@ -14,7 +14,9 @@ class CUsuarios extends BaseController
     }
 
     public function login()
+
     {
+       
         if ($this->request->getPost('submitLogin')){
             $email = trim($this->request->getPost('email'));
             $pass = $this->request->getPost('pass');
