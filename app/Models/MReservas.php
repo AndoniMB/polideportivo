@@ -11,7 +11,7 @@ class MReservas extends Model
     protected $useAutoIncrement = true;
     protected $returnType       = 'object';
     protected $useSoftDeletes   = false;
-    protected $allowedFields    = ['fecha','hora_ini','hora_fin','estado'];   
+    protected $allowedFields    = ['id_usuario','id_instalacion','fecha','hora_ini','hora_fin','estado'];   
 
     
 }

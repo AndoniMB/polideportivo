@@ -7,6 +7,7 @@ use App\Models\MReservas;
 use App\Models\MUsuarios;
 use App\Models\MVacantes;
 use DateTime;
+use stdClass;
 
 class CReservas extends BaseController
 {
@@ -59,25 +60,59 @@ class CReservas extends BaseController
             if($this->request->getPost('hora')){
                 $partes=explode(',', $this->request->getPost("hora"));
 
-                $hora=$partes[0];
-                $duracion=$partes[1];
+                $id_vacante=$partes[0];
+                $hora=$partes[1];
+                $duracion=$partes[2];
 
                 $horaIni=new DateTime($hora);
 
                 $horaFin=new DateTime($hora);
                 $horaFin->modify("+".$duracion." hour");
             
-
+                $datos['id_vacante']=$partes[0];
                 $datos['horaIni']=$horaIni->format('H:i');
                 $datos['horaFin']=$horaFin->format('H:i');
-                $datos['duracion']=$partes[1];
+                $datos['duracion']=$partes[2];
                 
+                $this->session->set('datos_reserva', $datos);
+
                 return view('reservas/v_confirmar_reserva.php', $datos);
             } else {
                 return redirect()->back()->with('mensaje', 'Debes seleccionar una hora');
             }
-            
 
+        }
+
+        if($this->request->is('get')){
+
+            $id_usuario = $this->session->get('usuario');
+        
+            $datos_reserva = $this->session->get('datos_reserva');
+
+            $id_instalacion = $datos_reserva['instalacion']->id_instalacion;
+            $fecha = $datos_reserva['fecha'];
+            $horaIni = $datos_reserva['horaIni'];
+            $horaFin = $datos_reserva['horaFin'];
+
+            $nuevaReserva=['id_usuario'=>$id_usuario,
+                                    'id_instalacion'=>$id_instalacion,
+                                    'fecha'=>$fecha,
+                                    'hora_ini'=>$horaIni,
+                                    'hora_fin'=>$horaFin,
+                                    'estado'=>1];
+                                    
+            $idNewReserva=$this->reservasModel->insert($nuevaReserva);
+            
+            if ($idNewReserva > 0) {
+                $id_vacante = $datos_reserva['id_vacante'];
+
+                $vacanteActualizada = $this->vacantesModel->update($id_vacante,['reservado' => 1]);
+
+                if ($vacanteActualizada) {
+                    return redirect()->to(site_url())
+                        ->with('mensaje', 'Reserva realizada con éxito');
+                }
+            }
         }
     }
 }

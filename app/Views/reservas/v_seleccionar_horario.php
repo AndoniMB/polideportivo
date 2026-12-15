@@ -25,7 +25,10 @@ if(!empty($vacantes)){
 
     foreach($vacantes as $vacante){
         if($vacante->reservado!=1)
-            echo form_radio('hora', $vacante->hora_ini . "," . $vacante->duracion , false). "$vacante->hora_ini (libre)";
+            echo form_radio('hora', $vacante->id_vacante . "," .
+                                    $vacante->hora_ini . "," . 
+                                    $vacante->duracion , false).
+                            "$vacante->hora_ini (libre)";
         else
             echo form_radio('hora', $vacante->hora_ini, false, 'disabled'). "$vacante->hora_ini (ocupado)";
     }
@@ -34,4 +37,6 @@ if(!empty($vacantes)){
     echo form_submit("submitContinuarReserva", "CONTINUAR");
 
     echo form_close();
+
+    echo anchor(site_url(),'Volver');
 }

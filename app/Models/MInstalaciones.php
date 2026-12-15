@@ -11,7 +11,7 @@ class MInstalaciones extends Model
     protected $useAutoIncrement = true;
     protected $returnType       = 'object';
     protected $useSoftDeletes   = false;
-    protected $allowedFields    = ['nombre','descripcion','precio_hora','estado'];   
+    protected $allowedFields    = ['id_tipo','nombre','descripcion','precio_hora','estado'];   
 
     
 }

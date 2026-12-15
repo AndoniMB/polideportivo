@@ -11,7 +11,7 @@ class MVacantes extends Model
     protected $useAutoIncrement = true;
     protected $returnType       = 'object';
     protected $useSoftDeletes   = false;
-    protected $allowedFields    = ['fecha','hora_ini','duracion','reservado'];   
+    protected $allowedFields    = ['fecha','hora_ini','duracion','reservado','id_instalacion'];   
 
     
 }
