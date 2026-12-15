@@ -14,3 +14,6 @@ $routes->get('/registro', 'CUsuarios::registro');
 $routes->post('/registro', 'CUsuarios::registro');
 
 $routes->get('/reservar/(:any)', 'CReservas::seleccionar_horario/$1');
+$routes->post('/reservar/(:any)', 'CReservas::seleccionar_horario/$1');
+
+$routes->post('/confirmar', 'CReservas::confirmar_reserva');
