@@ -3,28 +3,29 @@
 <?= $this->section('principal') ?>
 
 <?php 
-    echo "<p>".session()->getFlashData('mensaje')."</p>";
-
+    
     /** @var array $tipos */
     /** @var array $instalaciones */
     /** @var array $opciones */
+    /** @var string $deporteSeleccionado */
+    /** @var string $precioSeleccionado */
     
+    echo "<p>".session()->getFlashData('mensaje')."</p>";
     echo "<div>";
-        
         echo "<h4>Filtros</h4>";
         echo form_open(site_url()."/filtrar");
             
             echo form_label("Deporte:");
-            echo form_dropdown("deporte",$opciones,'');
+            echo form_dropdown("deporte",$opciones,$deporteSeleccionado);
 
             echo "<br><br>";
             
 
             echo form_label("Precio máximo (€/h):");
             echo form_input(["name"=>"precio", "type"=>"range", 'min'=>10, 'max'=>20, 
-                                'value'=>'15', 'oninput'=>'salida.value = this.value']);
+                                'value'=>$precioSeleccionado, 'oninput'=>'salida.value = this.value']);
             
-            echo "<output id='salida'>15</output>";
+            echo "<output id='salida'>$precioSeleccionado</output>";
 
             echo "<br><br>";
 

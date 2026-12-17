@@ -48,6 +48,8 @@ class CInstalaciones extends BaseController
             $datos['instalaciones']=$this->instalacionesModel->findAll();
         }
 
+        $datos['deporteSeleccionado']=$this->request->getPost('deporte') ?? '';
+        $datos['precioSeleccionado']=$this->request->getPost('precio') ?? '15';
         $datos['tipos']=$this->tiposModel->findAll();
         
         $opciones=[''=>"Todos"];         

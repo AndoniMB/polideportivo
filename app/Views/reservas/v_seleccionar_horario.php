@@ -1,11 +1,10 @@
 <?php
 
-echo "<p>".session()->getFlashData('mensaje')."</p>";
-
 /** @var object $instalacion */
 /** @var array $vacantes */
 /** @var String $fecha */
 
+echo "<p>".session()->getFlashData('mensaje')."</p>";
 echo "<h1>Reservar instalación</h1>";
 echo "<p>$instalacion->nombre</p>";
 echo "<p>Precio $instalacion->precio_hora €/hora</p>";
@@ -14,7 +13,7 @@ echo form_open(site_url()."/reservar/$instalacion->id_instalacion");
 
 echo form_label("Selecciona una fecha");
 echo "<br>";
-echo form_input(["type"=>"date", "name"=>'fecha']);
+echo form_input(["type"=>"date", "name"=>'fecha', "value"=>$fecha ?? '']);
 echo "<br>";
 echo form_submit("submitFecha","SELECCIONAR");
 

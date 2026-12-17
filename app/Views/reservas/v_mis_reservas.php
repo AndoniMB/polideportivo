@@ -3,7 +3,6 @@
 <?= $this->section('principal') ?>
 
 <?php 
-    echo "<p>".session()->getFlashData('mensaje')."</p>";
 
     /** @var array $reservas */
     /** @var array $instalaciones */
@@ -13,6 +12,7 @@
         $nombres[$inst->id_instalacion]=$inst->nombre;
     }
 
+    echo "<p>".session()->getFlashData('mensaje')."</p>";
     echo "<h1>Mis Reservas</h1>";
 
     if(!empty($reservas)){
