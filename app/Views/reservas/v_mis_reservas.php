@@ -3,6 +3,8 @@
 <?= $this->section('principal') ?>
 
 <?php 
+    echo "<p>".session()->getFlashData('mensaje')."</p>";
+
     /** @var array $reservas */
     /** @var array $instalaciones */
 

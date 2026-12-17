@@ -1,5 +1,7 @@
 <?php
 
+echo "<p>".session()->getFlashData('mensaje')."</p>";
+
 /** @var object $instalacion */
 /** @var array $vacantes */
 /** @var String $fecha */
