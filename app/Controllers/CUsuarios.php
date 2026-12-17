@@ -22,14 +22,26 @@ class CUsuarios extends BaseController
             $pass = $this->request->getPost('pass');
 
             $login = $this->userModel
-                ->select('id_usuario,nombre,email,password')
+                ->select('id_usuario,nombre,email,password,rol')
                 ->where('email', $email)
                 ->first();
 
             if ($login !== null && password_verify($pass, $login->password)) {
+
+                if($login->rol==1){
+                    $this->session->set('admin', $login->id_usuario);
+                    return redirect()->to(site_url()."/admin");
+                }
+
+
                 $this->session->set('usuario', $login->id_usuario);
+
+                
+
                 return redirect()->to(site_url());
             }
+
+
 
             return redirect()->back()
                 ->with('error','Error login')

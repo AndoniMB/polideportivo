@@ -115,4 +115,38 @@ class CReservas extends BaseController
             }
         }
     }
+
+    public function mis_reservas()
+    {
+        if (session()->get('usuario') == null) {
+            return redirect()->to(site_url()."/login");
+        }
+
+        
+        $datos['instalaciones']=$this->instalacionesModel->findAll();
+        
+        $id_usuario=$this->session->get('usuario');
+        $datos['reservas']=$this->reservasModel->where("id_usuario=",$id_usuario)
+                                                ->where("fecha>=", date("Y-m-d"))
+                                                ->where("estado=", 1)
+                                                ->orderBy("fecha DESC")
+                                                ->findAll();
+
+        return view('reservas/v_mis_reservas.php', $datos);
+    }
+
+    public function cancelar($id_reserva)
+    {
+        if (session()->get('usuario') == null) {
+            return redirect()->to(site_url()."/login");
+        }
+
+        $result=$this->reservasModel->set(['estado'=>0])->update($id_reserva);
+        
+        if($result){
+            return redirect()->back()->with("mensaje", "Reserva cancelada con exito");
+        }
+        return redirect()->back()->with("mensaje", "No se ha podido cancelar la consulta");
+    }
+
 }

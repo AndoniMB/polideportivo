@@ -16,7 +16,7 @@
                 <a class="nav-link active" href="<?php site_url(); ?>">Inicio</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="">Mis Reservas</a>
+                <a class="nav-link" href="<?php site_url()."/mis-reservas"; ?>">Mis Reservas</a>
             </li>
         </ul>
 

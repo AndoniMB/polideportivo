@@ -13,5 +13,5 @@ class MReservas extends Model
     protected $useSoftDeletes   = false;
     protected $allowedFields    = ['id_usuario','id_instalacion','fecha','hora_ini','hora_fin','estado'];   
 
-    
+
 }
