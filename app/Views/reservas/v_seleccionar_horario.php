@@ -38,6 +38,6 @@ if(!empty($vacantes)){
     echo form_submit("submitContinuarReserva", "CONTINUAR");
 
     echo form_close();
-
-    echo anchor(site_url(),'Volver');
 }
+
+echo anchor(site_url(),'Volver');
