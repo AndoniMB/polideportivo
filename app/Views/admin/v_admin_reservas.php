@@ -1,3 +1,6 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
 <?php 
     /** @var array $reservas */
 
@@ -17,3 +20,5 @@
             echo "</table>";
         } else echo "<h2>No se han realizado reservas para la instalación seleccionada</h2>";
 ?>
+
+<?= $this->endSection(); ?>

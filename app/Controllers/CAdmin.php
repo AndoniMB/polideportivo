@@ -44,6 +44,7 @@ class CAdmin extends BaseController
 
     public function vacantes($id_instalacion, $anio = null, $mes = null)
     {
+        // Muestra el calendario mensual; si no se indican, usa el mes y año actuales.
         if (session()->get('admin') == null) {
             return redirect()->to(site_url()."/login");
         }
@@ -59,15 +60,14 @@ class CAdmin extends BaseController
         return view('admin/v_admin_vacantes', $data);
     }
 
-    /**
-     * Vista 2: Muestra el detalle de los eventos de un día concreto
-     */
+    /** Muestra el calendario y las vacantes de un día concreto. */
     public function detalle($id_instalacion, $anio, $mes, $dia)
     {
         if (session()->get('admin') == null) {
             return redirect()->to(site_url()."/login");
         }
 
+        // Normaliza la fecha para consultar la base de datos en formato AAAA-MM-DD.
         $fecha = sprintf('%04d-%02d-%02d', (int) $anio, (int) $mes, (int) $dia);
         $eventoModel = new MVacantes();
 
@@ -85,10 +85,12 @@ class CAdmin extends BaseController
             return redirect()->to(site_url()."/login");
         }
 
+        // Lee la fecha de la URL y las horas enviadas por el formulario.
         $fecha = sprintf('%04d-%02d-%02d', (int) $anio, (int) $mes, (int) $dia);
         $horaIni = trim((string) $this->request->getPost('hora_ini'));
         $horaFin = trim((string) $this->request->getPost('hora_fin'));
 
+        // Comprueba el formato de las horas antes de convertirlas.
         if (!preg_match('/^\d{2}:\d{2}$/', $horaIni) || !preg_match('/^\d{2}:\d{2}$/', $horaFin)) {
             return redirect()->back()->with('error', 'Introduce horas válidas.');
         }
@@ -99,9 +101,15 @@ class CAdmin extends BaseController
             return redirect()->back()->with('error', 'La hora final debe ser posterior a la hora inicial.');
         }
 
+        // La base de datos guarda la duración como cantidad de horas.
         $duracion = ($fin - $inicio) / 3600;
 
         $modelo = new MVacantes();
+        // Evita guardar una vacante cuyo horario se cruce con otra de esa fecha.
+        if ($modelo->hayVacanteSolapada($fecha, $horaIni, $duracion, $id_instalacion)) {
+            return redirect()->back()->with('error', 'Ya existe una vacante en ese intervalo horario.');
+        }
+
         $modelo->insert([
             'fecha'          => $fecha,
             'hora_ini'       => $horaIni,
@@ -116,6 +124,7 @@ class CAdmin extends BaseController
 
     private function prepararDatosVacantes(int $id_instalacion, int $anio, int $mes): array
     {
+        // Ajusta el año cuando el mes recibido sale del rango 1–12.
         while ($mes < 1) {
             $mes += 12;
             $anio--;
@@ -125,6 +134,7 @@ class CAdmin extends BaseController
             $anio++;
         }
 
+        // Configura el calendario y prepara los enlaces de cada día del mes.
         $prefs = [
             'startDay'     => 'monday',
             'monthType'    => 'long',
@@ -145,12 +155,9 @@ class CAdmin extends BaseController
         }
 
         $instalacion = $this->instalacionesModel->find($id_instalacion);
-        if ($instalacion === null) {
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('Instalación no encontrada');
-        }
 
         return [
-            'instalacion' => (int) $id_instalacion,
+            'instalacion' => $id_instalacion,
             'titulo'      => "Vacantes de {$instalacion->nombre} - {$mes}/{$anio}",
             'calendario'  => $calendar->generate($anio, $mes, $datosDias),
             'anio'        => $anio,

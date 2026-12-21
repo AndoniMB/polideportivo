@@ -1,3 +1,7 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
+
 <?php
 
 /** @var object $instalacion */
@@ -15,3 +19,7 @@ echo "<p>Precio: ".($instalacion->precio_hora*$duracion)."€</p>";
 echo anchor('/confirmar','CONFIRMAR');
 echo "<br><br>";
 echo anchor('/reservar/'.$instalacion->id_instalacion,'Volver');
+
+?>
+
+<?= $this->endSection(); ?>

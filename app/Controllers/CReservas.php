@@ -29,6 +29,9 @@ class CReservas extends BaseController
         if (session()->get('usuario') == null) {
             return redirect()->to(site_url()."/login");
         }
+
+        $datos['vacantes'] = [];
+        $datos['fecha'] = '';
     
         if($this->request->getPost("submitFecha")){
             
@@ -38,6 +41,10 @@ class CReservas extends BaseController
                                                     ->where("id_instalacion",$id_instalacion)
                                                     ->findAll();
             $datos['fecha']=$fecha;
+
+            if(empty($datos['vacantes'])){
+                $datos['mensaje'] = "No hay vacantes para la fecha seleccionada";
+            }
         }
 
         $datos['instalacion']=$this->instalacionesModel->find($id_instalacion);

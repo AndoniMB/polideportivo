@@ -11,6 +11,8 @@
     /** @var string $precioSeleccionado */
     
     echo "<p>".session()->getFlashData('mensaje')."</p>";
+    echo "<div class='row'>";
+    echo "<div class='col-md-4'>";
     echo "<div>";
         echo "<h4>Filtros</h4>";
         echo form_open(site_url()."/filtrar");
@@ -33,15 +35,19 @@
         echo form_close();
     echo "</div>";
 
-    echo "<table>";
+    echo "</div>";
+    echo "<div class='col-md-8'>";
+    echo "<table class='table'>";
     foreach($instalaciones as $inst){  
             echo "<tr>";
-                echo "<th>$inst->nombre<th>";
+                echo "<th>$inst->nombre</th>";
                 echo "<td>$inst->precio_hora €/h</td>";
                 echo "<td>".anchor('/reservar/'.$inst->id_instalacion,'RESERVAR')."</td>";
             echo "</tr>";
     }
     echo "</table>";
+    echo "</div>";
+    echo "</div>";
 
 ?>
 

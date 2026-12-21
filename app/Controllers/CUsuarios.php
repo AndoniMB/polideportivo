@@ -16,8 +16,10 @@ class CUsuarios extends BaseController
     public function login()
 
     {
-       
+        $this->logout();
+        
         if ($this->request->getPost('submitLogin')){
+
             $email = trim($this->request->getPost('email'));
             $pass = $this->request->getPost('pass');
 
@@ -32,7 +34,6 @@ class CUsuarios extends BaseController
                     $this->session->set('admin', $login->id_usuario);
                     return redirect()->to(site_url()."/admin");
                 }
-
 
                 $this->session->set('usuario', $login->id_usuario);
 
@@ -53,6 +54,8 @@ class CUsuarios extends BaseController
 
     public function registro()
     {
+        $this->logout();
+        
         if ($this->request->getPost('submitRegistro')){
             $nuevoUser=new stdClass();
             $nuevoUser->nombre=$this->request->getPost('nombre');
@@ -72,5 +75,12 @@ class CUsuarios extends BaseController
         }
 
         return view('login/v_registro.php');
+    }
+
+    public function logout(){
+        $this->session->remove('usuario');
+        $this->session->remove('admin');
+
+        return redirect()->to(site_url());
     }
 }

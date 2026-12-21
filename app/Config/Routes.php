@@ -12,6 +12,8 @@ $routes->post('/login', 'CUsuarios::login');
 $routes->get('/registro', 'CUsuarios::registro');
 $routes->post('/registro', 'CUsuarios::registro');
 
+$routes->get('/logout', 'CUsuarios::logout');
+
 $routes->get('/reservar/(:num)', 'CReservas::seleccionar_horario/$1');
 $routes->post('/reservar/(:num)', 'CReservas::seleccionar_horario/$1');
 

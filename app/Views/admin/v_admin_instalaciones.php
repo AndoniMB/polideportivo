@@ -1,3 +1,7 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
+
 <?php 
     /** @var array $instalaciones */
 
@@ -17,3 +21,5 @@
         }
         echo "</table>";
 ?>
+
+<?= $this->endSection(); ?>

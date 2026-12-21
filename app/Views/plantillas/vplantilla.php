@@ -11,36 +11,56 @@
     >
 </head>
 
-<body>
+<body class="min-vh-100 d-flex flex-column">
     <?php $paginaActual = trim(uri_string(), '/'); ?>
 
     <nav class="navbar navbar-expand-lg bg-info">
         <div class="container-fluid">
+            <?php if(!empty(session("usuario")) || !empty(session("admin"))){ ?>
             <ul class="navbar-nav flex-row gap-2">
                 <li class="nav-item">
-                    <a class="nav-link <?= $paginaActual === '' ? 'active' : '' ?>"
-                        href="<?= esc(site_url()) ?>"
-                        <?= $paginaActual === '' ? 'aria-current="page"' : '' ?>>
-                        Inicio
-                    </a>
+                    <?php if(!empty(session("admin"))){ ?>
+                        <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
+                            href="<?= esc(site_url()."/admin") ?>"
+                            <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
+                            Inicio
+                        </a>
+                    <?php } else { ?>
+                        <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
+                            href="<?= esc(site_url()) ?>"
+                            <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
+                            Inicio
+                        </a>
+                    <?php } ?>
                 </li>
 
+                <?php if(!empty(session("usuario"))){ ?>
                 <li class="nav-item">
-                    <a class="nav-link <?= $paginaActual === 'mis-reservas' ? 'active' : '' ?>"
+                    <a class="nav-link <?= $paginaActual == 'mis-reservas' ? 'active' : '' ?>"
                         href="<?= esc(site_url('mis-reservas')) ?>"
-                        <?= $paginaActual === 'mis-reservas' ? 'aria-current="page"' : '' ?>>
+                        <?= $paginaActual == 'mis-reservas' ? 'aria-current="page"' : '' ?>>
                         Mis Reservas
                     </a>
                 </li>
+                <?php } ?>
             </ul>
+            <?php } ?>
 
             <span class="navbar-brand mx-auto fw-bold">POLIDEPORTIVO</span>
+
+            <?php if(!empty(session("usuario")) || !empty(session("admin"))){ ?>
+                <a class="btn btn-outline-dark" href="<?= esc(site_url('logout')) ?>">Cerrar sesión</a>
+            <?php } ?>
         </div>
     </nav>
 
-    <div class="container py-4">
+    <div class="container mx-auto py-4 flex-grow-1">
         <?= $this->renderSection('principal') ?>
     </div>
+
+    <footer class="bg-secondary text-light text-center py-3 mt-auto">
+        Proyecto CI4 Andoni Montero 2026
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -34,8 +34,4 @@
 
 ?>
 
-
-
-
-
 <?= $this->endSection(); ?>

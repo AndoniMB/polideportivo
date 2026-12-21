@@ -1,3 +1,6 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
 <?php
 
 echo "<p>".session()->getFlashData('error')."</p>";
@@ -24,3 +27,6 @@ echo "<table>";
 echo "</table>";
 echo form_submit("submitRegistro","REGISTRARSE");
 echo form_close();
+
+?>
+<?= $this->endSection(); ?>

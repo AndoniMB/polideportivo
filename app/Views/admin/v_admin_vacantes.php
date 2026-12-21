@@ -1,3 +1,6 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
 <?php
 /** @var string $titulo */
 /** @var string $calendario */
@@ -23,7 +26,6 @@
 <body>
     <h1><?= esc($titulo) ?></h1>
     
-    <!-- La librería devuelve HTML puro, no usar esc() aquí -->
     <?= $calendario ?>
 
     <?php if (session()->getFlashdata('success')): ?>
@@ -43,7 +45,7 @@
                 <?php foreach ($eventos as $evento): ?>
                     <?php
                         $minutos = (float) $evento->duracion * 60;
-                        $horaFin = date('H:i', strtotime($evento->hora_ini) + (int) round($minutos * 60));
+                        $horaFin = date('H:i', strtotime($evento->hora_ini) + $minutos * 60);
                     ?>
                     <li>
                         <strong><?= esc(date('H:i', strtotime($evento->hora_ini))) ?> -
@@ -72,3 +74,5 @@
     <p><a href="<?= site_url('admin') ?>">← Volver a instalaciones</a></p>
 </body>
 </html>
+
+<?= $this->endSection(); ?>

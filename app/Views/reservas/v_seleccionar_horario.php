@@ -1,10 +1,13 @@
+<?= $this->extend('plantillas/vplantilla') ?>
+
+<?= $this->section('principal') ?>
+
 <?php
 
 /** @var object $instalacion */
 /** @var array $vacantes */
 /** @var String $fecha */
 
-echo "<p>".session()->getFlashData('mensaje')."</p>";
 echo "<h1>Reservar instalación</h1>";
 echo "<p>$instalacion->nombre</p>";
 echo "<p>Precio $instalacion->precio_hora €/hora</p>";
@@ -18,6 +21,11 @@ echo "<br>";
 echo form_submit("submitFecha","SELECCIONAR");
 
 echo form_close();
+
+$mensaje = $mensaje ?? session()->getFlashdata('mensaje');
+if (!empty($mensaje)) {
+    echo "<p>" . esc($mensaje) . "</p>";
+}
 
 if(!empty($vacantes)){
     echo form_open(site_url()."/confirmar");
@@ -41,3 +49,6 @@ if(!empty($vacantes)){
 }
 
 echo anchor(site_url(),'Volver');
+?>
+
+<?= $this->endSection(); ?>
