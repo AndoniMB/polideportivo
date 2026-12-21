@@ -14,7 +14,7 @@ class MVacantes extends Model
     protected $allowedFields    = ['fecha','hora_ini','duracion','reservado','id_instalacion'];   
 
 
-    public function getEventosMes(int $anio, int $mes, int $idInstalacion): array
+    public function getEventosMes(int $anio, int $mes, int $idInstalacion)
     {
         // Busca vacantes del mes y las convierte en enlaces para el calendario.
         $eventos = $this->where('id_instalacion', $idInstalacion)
@@ -32,7 +32,7 @@ class MVacantes extends Model
         return $datosCalendario;
     }
 
-    public function getEventosPorFecha(string $fecha, int $idInstalacion): array
+    public function getEventosPorFecha(string $fecha, int $idInstalacion)
     {
         // Devuelve las vacantes de un día, ordenadas por hora de inicio.
         return $this->where('fecha', $fecha)
@@ -41,7 +41,7 @@ class MVacantes extends Model
                     ->findAll();
     }
 
-    public function hayVacanteSolapada(string $fecha, string $horaInicio, float $duracion, int $idInstalacion): bool
+    public function hayVacanteSolapada(string $fecha, string $horaInicio, float $duracion, int $idInstalacion)
     {
         // Convierte el intervalo nuevo a segundos para poder compararlo con los existentes.
         $inicioPropuesto = $this->horaEnSegundos($horaInicio);
@@ -65,7 +65,7 @@ class MVacantes extends Model
         return false;
     }
 
-    private function horaEnSegundos(string $hora): int
+    private function horaEnSegundos(string $hora)
     {
         // Convierte HH:MM (o HH:MM:SS) en segundos desde el comienzo del día.
         [$horas, $minutos, $segundos] = array_pad(array_map('intval', explode(':', $hora)), 3, 0);
