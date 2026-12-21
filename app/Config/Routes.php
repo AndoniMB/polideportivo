@@ -27,7 +27,8 @@ $routes->get('/cancelar/(:num)', 'CReservas::cancelar/$1');
 $routes->get('/admin', 'CAdmin::index');
 $routes->get('/ver-reservas/(:num)', 'CAdmin::ver/$1');
 
-// Aviso: A partir de aquí las funcionalidades han sido desarrolladas parcialmente con ayuda de IA.
+// Aviso: A partir de aquí las funcionalidades han sido desarrolladas parcialmente utilizando IA.
+// Esto se debe a la complejidad de adaptar la librería deseada al proyecto y la falta de tiempo para terminarlo.
 $routes->get('/admin-vacantes/(:num)', 'CAdmin::vacantes/$1');
 $routes->get('/admin-vacantes/(:num)/(:num)/(:num)', 'CAdmin::vacantes/$1/$2/$3');
 $routes->get('/admin-vacantes/detalle/(:num)/(:num)/(:num)/(:num)', 'CAdmin::detalle/$1/$2/$3/$4');
