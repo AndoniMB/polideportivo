@@ -80,6 +80,8 @@ class CUsuarios extends BaseController
     public function logout(){
         $this->session->remove('usuario');
         $this->session->remove('admin');
+        $this->session->remove('datos_reserva');
+        $this->session->remove('cambios');
 
         return redirect()->to(site_url());
     }

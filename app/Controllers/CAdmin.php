@@ -6,16 +6,18 @@ use App\Models\MInstalaciones;
 use App\Models\MReservas;
 use App\Models\MVacantes;
 use App\Libraries\CI_4_Calendar as LibreriaCI_4_Calendar;
-
+use App\Models\MUsuarios;
 
 class CAdmin extends BaseController
 {
     protected $instalacionesModel;
     protected $reservasModel;
+    protected $userModel;
 
     public function __construct() {
         $this->instalacionesModel=new MInstalaciones();
         $this->reservasModel=new MReservas();
+        $this->userModel=new MUsuarios();
     }
 
 
@@ -41,6 +43,64 @@ class CAdmin extends BaseController
 
         return view('admin/v_admin_reservas', $datos);
     }
+
+    public function reservas_futuras(){
+        if (session()->get('admin') == null) {
+            return redirect()->to(site_url()."/login");
+        }
+        
+        $datos['reservas']=$this->reservasModel->orderBy("fecha", "desc")->findAll();
+
+        $instalaciones=$this->instalacionesModel->findAll();
+        
+        $arrInst=[];
+        foreach ($instalaciones as $inst) {
+            $arrInst[$inst->id_instalacion]=$inst->nombre;
+        }
+
+        $datos['instalaciones']=$arrInst;
+
+        return view('admin/v_reservas_futuras', $datos);
+    }
+    
+    // Examen
+    public function cambio_usuario($id_reserva){
+        if (session()->get('admin') == null) {
+            return redirect()->to(site_url()."/login");
+        }
+
+        if($this->request->getPost("submitReasignar")){
+            if(empty($this->session->get("cambios"))){
+                $this->session->set("cambios", 0);
+            }
+
+            $original=$this->reservasModel->select("id_usuario")->where("id_reserva=",$id_reserva)->first();
+            
+            $usuario=$this->request->getPost("usuario");
+
+
+            if(!empty($usuario) && $usuario!=$original){
+                
+                $reservaActualizada = $this->reservasModel->set(['id_usuario'=>$usuario])->update($id_reserva);
+                print_r($reservaActualizada);
+
+                if($reservaActualizada){
+                    $this->session->set("cambios", $this->session->get("cambios")+1);
+                    return redirect()->to(site_url("/reservas-futuras"))->with("mensaje", "Reserva actualizada con éxito");
+                }
+            }
+        }
+
+        $datos['reserva']=$this->reservasModel->find($id_reserva);
+        $datos['usuarios']=$this->userModel->where("rol=", 0)->findAll();
+
+
+        $id_instalacion=$datos['reserva']->id_instalacion;
+        $datos['instalacion']=$this->instalacionesModel->find($id_instalacion);
+
+        return view('admin/v_cambio_usuario', $datos);
+    }
+    //---------------------------------------------------
 
     public function vacantes($id_instalacion, $anio = null, $mes = null)
     {
@@ -164,4 +224,5 @@ class CAdmin extends BaseController
             'mes'         => $mes
         ];
     }
+
 }

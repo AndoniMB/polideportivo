@@ -18,21 +18,30 @@
         <div class="container-fluid">
             <?php if(!empty(session("usuario")) || !empty(session("admin"))){ ?>
             <ul class="navbar-nav flex-row gap-2">
+                <?php if(!empty(session("admin"))){ ?>
                 <li class="nav-item">
-                    <?php if(!empty(session("admin"))){ ?>
-                        <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
-                            href="<?= esc(site_url()."/admin") ?>"
-                            <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
-                            Inicio
-                        </a>
-                    <?php } else { ?>
-                        <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
-                            href="<?= esc(site_url()) ?>"
-                            <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
-                            Inicio
-                        </a>
-                    <?php } ?>
+                    <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
+                        href="<?= esc(site_url()."/admin") ?>"
+                        <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
+                        Inicio
+                    </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
+                        href="<?= esc(site_url()."/reservas-futuras") ?>"
+                        <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
+                        Reservas futuras
+                    </a>
+                </li>
+                <?php } else { ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $paginaActual == '' ? 'active' : '' ?>"
+                        href="<?= esc(site_url()) ?>"
+                        <?= $paginaActual == '' ? 'aria-current="page"' : '' ?>>
+                        Inicio
+                    </a>
+                </li>
+                <?php } ?>
 
                 <?php if(!empty(session("usuario"))){ ?>
                 <li class="nav-item">
